@@ -45,7 +45,15 @@ try {
     console.log('PASS LIVE', JSON.stringify(checks));
   }
   await shelfAction(page, '网络书库');
-  await page.getByRole('button', { name: '书源管理 · 检测/清理', exact: true }).click();
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(await page.locator('.drawer-head h3').last().textContent(), '网络书库');
+    assert.equal(await page.locator('.panel-intro').last().textContent(), '远方藏书，取一卷入架。');
+    assert.equal(await page.getByRole('button', { name: '书源管理 · 检测/清理', exact: true }).count(), 0);
+    assert.equal(await page.getByText('批量检测与清理书源', { exact: true }).count(), 0);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('tab', { name: '阅读书源', exact: true }).click();
   await page.getByRole('button', { name: '一键添加 3 个精选书源', exact: true }).click();
   await page.getByText('已添加 3 个精选书源，已选中 5000言；可直接点击“搜索书源”试读西游记', { exact: true }).waitFor();
   assert.equal(await page.locator('.network-note[open] summary').textContent(), '批量检测与清理书源');
@@ -56,7 +64,7 @@ try {
   await page.screenshot({ path: 'output/playwright/source-manager-simplified.png', fullPage: true });
   await page.getByRole('button', { name: '一键添加 3 个精选书源', exact: true }).click();
   await page.getByText(/已保存 3 个书源/).waitFor();
-  console.log('PASS visible management entry, expanded tools, one-click sources and duplicate merge');
+  console.log('PASS clean mobile/desktop header, source-tab management, one-click sources and duplicate merge');
   await page.evaluate(() => {
     window.fetch = async () => { throw new Error('受控离线检测'); };
   });
@@ -64,7 +72,7 @@ try {
   await page.getByText('已检测 3 / 3：可读 0，无结果 0，失败 3', { exact: true }).waitFor();
   await page.reload();
   await shelfAction(page, '网络书库');
-  await page.getByRole('button', { name: '书源管理 · 检测/清理', exact: true }).click();
+  await page.getByRole('tab', { name: '阅读书源', exact: true }).click();
   await page.getByText('已检测 3 / 3：可读 0，无结果 0，失败 3', { exact: true }).waitFor();
   console.log('PASS audit results survive page reload');
   await page.getByRole('button', { name: '选择检测失败（3）', exact: true }).click();
@@ -83,7 +91,7 @@ try {
   });
   await page.reload();
   await shelfAction(page, '网络书库');
-  await page.getByRole('button', { name: '书源管理 · 检测/清理', exact: true }).click();
+  await page.getByRole('tab', { name: '阅读书源', exact: true }).click();
   await page.getByText('已检测 1 / 3：可读 1，无结果 0，失败 0', { exact: true }).waitFor();
   await page.evaluate(() => { window.fetch = async () => { throw new Error('受控离线检测'); }; });
   await page.getByRole('button', { name: '继续检测剩余（2）', exact: true }).click();

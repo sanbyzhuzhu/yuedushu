@@ -66,7 +66,7 @@ function signWindowsUpdate() {
 }
 function sourceArchive() {
   const git = spawnSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { encoding: 'utf8', windowsHide: true });
-  const forbidden = (name) => /(^|\/)(node_modules|target|build|dist|releases|output|\.git|\.gradle|\.gradle-home|\.tmp|\.tauri|\.idea|\.playwright-cli)(\/|$)/.test(name)
+  const forbidden = (name) => /(^|\/)(kindle-android|node_modules|target|build|dist|releases|output|\.git|\.gradle|\.gradle-home|\.tmp|\.tauri|\.idea|\.playwright-cli)(\/|$)/.test(name)
     || /\.(keystore|jks|p12|pfx|log)$|(^|\/)\.env(?:\.|$)|signing.*\.json$|local\.properties$|key\.properties$|keystore\.properties$|vite\.config\.ts\.timestamp-/.test(name);
   // Extracted source archives have no .git; allow the same script to repackage them.
   function walk(dir = '') {

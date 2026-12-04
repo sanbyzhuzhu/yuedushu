@@ -8,7 +8,6 @@ import { CLASSICS_PRESETS, downloadPublicText } from '../engine/publicClassics';
 import { decodeText } from '../engine/txt';
 import { parseLibraryQr } from '../engine/libraryQr';
 import { hasLibraryCamera, scanLibraryCamera, scanLibraryImage } from '../platform/libraryScanner';
-import { APP_VERSION } from '../engine/appUpdate';
 import { SourcePicker } from './SourcePicker';
 import { SourceManager } from './SourceManager';
 import curatedSources from '../engine/curatedSources.json';
@@ -182,9 +181,8 @@ export function NetworkLibraryPanel({ onClose }: { onClose: () => void }) {
     setMessage('已识别书库地址，请确认类型和地址，再打开书库选择书籍，或收藏地址。');
   }
   return <Panel label="网络书库" onClose={close}>
-    <div className="drawer-head"><h3>网络书库 · v{APP_VERSION}</h3><button onClick={close}>关闭</button></div>
-    <div className="network-actions"><button className="primary" disabled={busy} onClick={() => setTab('source')}>书源管理 · 检测/清理</button></div>
-    <p className="panel-intro">远方藏书，取一卷入架。只下载你选择的书。<small> v{APP_VERSION} · 扫码与诗词选集</small></p>
+    <div className="drawer-head"><h3>网络书库</h3><button onClick={close}>关闭</button></div>
+    <p className="panel-intro">远方藏书，取一卷入架。</p>
     <div className="network-tabs" role="tablist" aria-label="书库方式">
       {(['catalog', 'source', 'link'] as const).map((value) => <button key={value} role="tab" aria-selected={tab === value} disabled={busy} onClick={() => { setTab(value); setPoetry(null); setSelectedJson(new Set()); setError(''); setMessage(''); }}>{value === 'catalog' ? '我的书库' : value === 'source' ? '阅读书源' : '链接导入'}</button>)}
     </div>
